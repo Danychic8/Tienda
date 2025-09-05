@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danychic - Todo lo que necesitas ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --primary-pink: #ff6b9d;
+            --secondary-pink: #ffc3d8;
+            --accent-pink: #ff8fab;
+            --light-pink: #fff0f5;
+            --gold: #ffd700;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5f8 50%, #ffe8f1 100%);
+            min-height: 100vh;
+        }
+
+        .chic-header {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 50%, #ffc3d8 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chic-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            animation: sparkle 3s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+
+        .logo-text {
+            font-family: 'Dancing Script', cursive;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .category-card {
+            background: linear-gradient(145deg, #ffffff 0%, #fff8fc 100%);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .category-card:hover::before {
+            left: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 107, 157, 0.3);
+            border-color: var(--primary-pink);
+        }
+
+        .btn-chic {
+            background: linear-gradient(135deg, var(--primary-pink) 0%, var(--accent-pink) 100%);
+            border: none;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-chic::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-chic:hover::before {
+            left: 100%;
+        }
+
+        .btn-chic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.4);
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 20px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .modal-chic {
+            background: linear-gradient(145deg, #ffffff 0%, #fff8fc 100%);
+            border: 3px solid var(--secondary-pink);
+            box-shadow: 0 30px 60px rgba(255, 107, 157, 0.2);
+        }
+
+        .product-item {
+            background: linear-gradient(135deg, #fff 0%, #fef7f7 100%);
+            border: 2px solid var(--secondary-pink);
+            transition: all 0.3s ease;
+        }
+
+        .product-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(255, 107, 157, 0.2);
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        .section-title {
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Chic -->
+    <header class="chic-header text-white py-12 relative">
+        <div class="floating-hearts">
+            <div class="heart" style="left: 10%; animation-delay: 0s;">💖</div>
+            <div class="heart" style="left: 20%; animation-delay: 1s;">✨</div>
+            <div class="heart" style="left: 30%; animation-delay: 2s;">💕</div>
+            <div class="heart" style="left: 40%; animation-delay: 3s;">🌸</div>
+            <div class="heart" style="left: 50%; animation-delay: 4s;">💖</div>
+            <div class="heart" style="left: 60%; animation-delay: 5s;">✨</div>
+            <div class="heart" style="left: 70%; animation-delay: 1.5s;">💕</div>
+            <div class="heart" style="left: 80%; animation-delay: 2.5s;">🌸</div>
+            <div class="heart" style="left: 90%; animation-delay: 3.5s;">💖</div>
+        </div>
+        
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <div class="mb-6">
+                <h1 class="logo-text text-7xl font-bold mb-3">Danychic ✨</h1>
+                <p class="text-2xl font-light opacity-95 italic">Todo lo que necesitas</p>
+                <div class="flex justify-center items-center mt-4 space-x-2">
+                    <span class="text-3xl">💖</span>
+                    <span class="text-xl">Estilo • Elegancia • Calidad</span>
+                    <span class="text-3xl">💖</span>
+                </div>
+            </div>
+            <p class="text-lg max-w-3xl mx-auto leading-relaxed">
+                Bienvenida a tu destino de moda y estilo. Descubre nuestra colección exclusiva de accesorios, calzados, ropa y deliciosos postres artesanales
+            </p>
+        </div>
+    </header>
+
+    <!-- Categorías Chic -->
+    <section class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-4xl font-bold text-center mb-4">Nuestras Colecciones</h2>
+            <p class="text-center text-gray-600 mb-16 text-lg">Cada producto seleccionado especialmente para ti</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Accesorios -->
+                <div class="category-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="showCategory('accesorios')">
+                    <div class="text-center">
+                        <div class="text-7xl mb-6">👜✨</div>
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--primary-pink);">Accesorios</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Bolsos exclusivos, maquillajes premium, relojes elegantes y wallets de diseño</p>
+                        <button class="btn-chic px-8 py-3 rounded-full text-sm font-semibold">
+                            Explorar Colección
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Calzados -->
+                <div class="category-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="showCategory('calzados')">
+                    <div class="text-center">
+                        <div class="text-7xl mb-6">👠👟</div>
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--primary-pink);">Calzados</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Zapatillas trendy para él y ella, crocs cómodos, plataformas yute y más estilos únicos</p>
+                        <button class="btn-chic px-8 py-3 rounded-full text-sm font-semibold">
+                            Ver Zapatos
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ropa -->
+                <div class="category-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="showCategory('ropa')">
+                    <div class="text-center">
+                        <div class="text-7xl mb-6">👗🧥</div>
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--primary-pink);">Ropa</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Sweaters fashion para él y ella, pantalones de tendencia y más prendas</p>
+                        <button class="btn-chic px-8 py-3 rounded-full text-sm font-semibold">
+                            Descubrir Moda
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Camisetas Deportivas -->
+                <div class="category-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="showCategory('deportivas')">
+                    <div class="text-center">
+                        <div class="text-7xl mb-6">🏃‍♀️💪</div>
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--primary-pink);">Deportivas</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Camisetas deportivas de alta calidad para tu estilo de vida activo</p>
+                        <button class="btn-chic px-8 py-3 rounded-full text-sm font-semibold">
+                            Ver Deportivas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Postres -->
+                <div class="category-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="showCategory('postres')">
+                    <div class="text-center">
+                        <div class="text-7xl mb-6">🧁🍰</div>
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--primary-pink);">Postres</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Duros artesanales, arroz con leche cremoso y mermeladas caseras</p>
+                        <button class="btn-chic px-8 py-3 rounded-full text-sm font-semibold">
+                            Dulces Delicias
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Perfumes -->
+                <div class="category-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="showCategory('perfumes')">
+                    <div class="text-center">
+                        <div class="text-7xl mb-6">💐🕺</div>
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--primary-pink);">Perfumes</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Fragancias exclusivas para dama y caballero, aromas únicos que conquistan</p>
+                        <button class="btn-chic px-8 py-3 rounded-full text-sm font-semibold">
+                            Descubrir Fragancias
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Pizzas -->
+                <div class="category-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="showCategory('pizzas')">
+                    <div class="text-center">
+                        <div class="text-7xl mb-6">🍕❤️</div>
+                        <h3 class="text-2xl font-bold mb-4" style="color: var(--primary-pink);">Pizzas Artesanales</h3>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Pizzas hechas con amor: queso premium, pepperoni y jamón selecto</p>
+                        <button class="btn-chic px-8 py-3 rounded-full text-sm font-semibold">
+                            Ordenar Pizza
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Chic -->
+    <div id="categoryModal" class="fixed inset-0 bg-black bg-opacity-60 hidden z-50 flex items-center justify-center p-4">
+        <div class="modal-chic rounded-3xl max-w-3xl w-full max-h-96 overflow-y-auto">
+            <div class="p-8">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 id="modalTitle" class="section-title text-3xl font-bold"></h3>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-pink-500 text-3xl transition-colors">&times;</button>
+                </div>
+                <div id="modalContent" class="text-gray-600 mb-8"></div>
+                <div class="text-center">
+                    <button onclick="contactWhatsApp()" class="whatsapp-btn text-white px-10 py-4 rounded-full text-lg font-semibold transition-all hover:scale-105">
+                        💬 Contactar por WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sección de contacto chic -->
+    <section class="py-16" style="background: linear-gradient(135deg, #ff6b9d 0%, #ff8fab 100%);">
+        <div class="container mx-auto px-4 text-center text-white">
+            <h2 class="text-3xl font-bold mb-4">¿Te enamoraste de algo? 💕</h2>
+            <p class="mb-8 text-xl opacity-90">Contáctame para hacer realidad tu compra perfecta</p>
+            <button onclick="contactWhatsApp()" class="whatsapp-btn text-white px-12 py-4 rounded-full text-xl font-bold transition-all hover:scale-110">
+                💬 Escribir por WhatsApp
+            </button>
+        </div>
+    </section>
+
+    <script>
+        const categories = {
+            accesorios: {
+                title: 'Accesorios Exclusivos ✨',
+                content: `
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">👜</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Bolsos de Diseño</h4>
+                            <p class="text-sm text-gray-600">Estilos únicos y elegantes</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">💄</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Maquillajes Premium</h4>
+                            <p class="text-sm text-gray-600">Productos de alta calidad</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">⌚</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Relojes Elegantes</h4>
+                            <p class="text-sm text-gray-600">Sofisticados y modernos</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">💳</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Wallets Chic</h4>
+                            <p class="text-sm text-gray-600">Billeteras y carteras fashion</p>
+                        </div>
+                    </div>
+                `
+            },
+            calzados: {
+                title: 'Calzados de Ensueño 👠',
+                content: `
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">👟</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Zapatillas Unisex</h4>
+                            <p class="text-sm text-gray-600">Deportivas y casuales para él y ella</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">👞</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Zapatos Caballeros</h4>
+                            <p class="text-sm text-gray-600">Elegantes y casuales masculinos</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">👠</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Calzado Femenino</h4>
+                            <p class="text-sm text-gray-600">Plataformas yute y estilos únicos</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">🩴</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Crocs & Más</h4>
+                            <p class="text-sm text-gray-600">Comodidad para toda la familia</p>
+                        </div>
+                    </div>
+                `
+            },
+            ropa: {
+                title: 'Moda & Estilo 👗',
+                content: `
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">🧥</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Sweaters Masculinos</h4>
+                            <p class="text-sm text-gray-600">Elegancia y comodidad</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">👚</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Sweaters Femeninos</h4>
+                            <p class="text-sm text-gray-600">Diseños únicos y trendy</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">👖</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Pantalones Fashion</h4>
+                            <p class="text-sm text-gray-600">Para cada ocasión especial</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">✨</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Prendas Exclusivas</h4>
+                            <p class="text-sm text-gray-600">Colección limitada</p>
+                        </div>
+                    </div>
+                `
+            },
+            deportivas: {
+                title: 'Deportivas Premium 🏃‍♀️',
+                content: `
+                    <div class="text-center">
+                        <div class="text-8xl mb-6">🏃‍♀️💪</div>
+                        <h4 class="text-2xl font-bold mb-4" style="color: var(--primary-pink);">Ropa Deportiva de Lujo</h4>
+                        <p class="text-gray-600 mb-6 text-lg">Camisetas premium para tu estilo de vida activo y saludable</p>
+                        <div class="product-item p-6 rounded-2xl inline-block">
+                            <p class="font-semibold mb-2">✓ Materiales de alta tecnología</p>
+                            <p class="font-semibold mb-2">✓ Diseños exclusivos y modernos</p>
+                            <p class="font-semibold mb-2">✓ Todas las tallas disponibles</p>
+                            <p class="font-semibold">✓ Comodidad garantizada</p>
+                        </div>
+                    </div>
+                `
+            },
+            postres: {
+                title: 'Postres Artesanales 🧁',
+                content: `
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">🍭</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Duros Gourmet</h4>
+                            <p class="text-sm text-gray-600">Sabores únicos y naturales</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">🍚</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Arroz con Leche</h4>
+                            <p class="text-sm text-gray-600">Receta tradicional y cremosa</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">🍯</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Mermeladas Caseras</h4>
+                            <p class="text-sm text-gray-600">Frutas frescas y naturales</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">🧁</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Dulces Especiales</h4>
+                            <p class="text-sm text-gray-600">Creaciones únicas y deliciosas</p>
+                        </div>
+                    </div>
+                `
+            },
+            perfumes: {
+                title: 'Perfumes Exclusivos 💐',
+                content: `
+                    <div class="text-center mb-6">
+                        <div class="text-8xl mb-4">💐🕺</div>
+                        <h4 class="text-2xl font-bold mb-3" style="color: var(--primary-pink);">Fragancias que Enamoran</h4>
+                        <p class="text-gray-600 mb-6">Aromas únicos y sofisticados para cada personalidad</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">🌹</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Perfumes Femeninos</h4>
+                            <p class="text-sm text-gray-600">Fragancias florales y elegantes</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">🕺</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Perfumes Masculinos</h4>
+                            <p class="text-sm text-gray-600">Aromas intensos y sofisticados</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">✨</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Fragancias Unisex</h4>
+                            <p class="text-sm text-gray-600">Aromas versátiles para todos</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">💎</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Ediciones Limitadas</h4>
+                            <p class="text-sm text-gray-600">Perfumes exclusivos y únicos</p>
+                        </div>
+                    </div>
+                `
+            },
+            pizzas: {
+                title: 'Pizzas Artesanales 🍕',
+                content: `
+                    <div class="text-center mb-6">
+                        <div class="text-8xl mb-4">🍕❤️</div>
+                        <h4 class="text-2xl font-bold mb-3" style="color: var(--primary-pink);">Pizzas Hechas con Amor</h4>
+                        <p class="text-gray-600 mb-6">Ingredientes frescos y recetas tradicionales</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">🧀</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Queso Premium</h4>
+                            <p class="text-sm text-gray-600">Queso derretido de calidad</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">🍖</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Pepperoni Gourmet</h4>
+                            <p class="text-sm text-gray-600">Sabor intenso y auténtico</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">🥓</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Jamón Selecto</h4>
+                            <p class="text-sm text-gray-600">Jamón de la más alta calidad</p>
+                        </div>
+                        <div class="product-item text-center p-6 rounded-2xl">
+                            <div class="text-4xl mb-3">🌟</div>
+                            <h4 class="font-bold text-lg mb-2" style="color: var(--primary-pink);">Combinaciones Únicas</h4>
+                            <p class="text-sm text-gray-600">Sabores exclusivos de la casa</p>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function showCategory(categoryName) {
+            const modal = document.getElementById('categoryModal');
+            const title = document.getElementById('modalTitle');
+            const content = document.getElementById('modalContent');
+            
+            title.textContent = categories[categoryName].title;
+            content.innerHTML = categories[categoryName].content;
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('categoryModal').classList.add('hidden');
+        }
+
+        function contactWhatsApp() {
+            const phoneNumber = '1234567890'; // Cambia por tu número real
+            const message = '¡Hola! Me encanta Danychic 💕 Me interesa conocer más sobre tus productos exclusivos ✨';
+            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('categoryModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Animación de corazones flotantes
+        setInterval(() => {
+            const hearts = document.querySelectorAll('.heart');
+            hearts.forEach(heart => {
+                heart.style.animationDelay = Math.random() * 6 + 's';
+            });
+        }, 6000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97a84b5b356f5c86',t:'MTc1NzEwMjIzMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
